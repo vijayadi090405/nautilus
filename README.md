@@ -9,7 +9,7 @@
 ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
 ![Three.js](https://img.shields.io/badge/3D-Three.js-black?logo=threedotjs)
 
-[Demo](#demo) · [Setup](#getting-started) · [Modules](#simulation-and-advisor-modules)
+[Demo](https://nautilus-v.netlify.app) · [Setup](#getting-started) · [Modules](#simulation-and-advisor-modules)
 
 </div>
 
@@ -42,9 +42,9 @@ Users can explore design inputs, compare candidate configurations, inspect simul
 
 ## Demo
 
-- **Live demo:** `<!-- Add frontend URL after deployment -->`
-- **Walkthrough:** `<!-- Add video URL -->`
-- **Screenshots:** add to `assets/screenshots/`.
+- **Live demo:**
+
+https://nautilus-v.netlify.app
 
 ## Architecture
 
