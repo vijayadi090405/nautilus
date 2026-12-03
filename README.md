@@ -1,172 +1,156 @@
 <div align="center">
 
-# Nautilus
+# 🌊 Nautilus
 
-**An interactive underwater-vehicle mission simulation and design decision-support prototype.**
+**An interactive 3D simulator for underwater-vehicle design. You tune a design, then a physics engine, a multi-objective optimiser and ML advisors tell you how it performs and how to improve it.**
 
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
-![Three.js](https://img.shields.io/badge/3D-Three.js-black?logo=threedotjs)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-R3F-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat-square&logo=flask&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![pymoo](https://img.shields.io/badge/pymoo-NSGA--II-2E7D32?style=flat-square)
 
-[Demo](https://nautilus-v.netlify.app) · [Setup](#getting-started) · [Modules](#simulation-and-advisor-modules)
+### [🌐 Live demo](https://nautilus-v.netlify.app) · [Quick start](#-quick-start) · [Modules](#-simulation-modules) · [API](#-api)
 
 </div>
 
-## Overview
+---
 
-Nautilus is a simulation-oriented application for exploring underwater-vehicle design choices and mission scenarios. It combines an interactive React interface with a Flask backend containing calculation modules, mission simulation, optimisation routines, risk analysis, and an AI/ML-assisted advisor.
+## 💡 What it is
 
-Users can explore design inputs, compare candidate configurations, inspect simulated metrics, and review recommendations and trade-offs across mission cases.
+Designing an underwater vehicle means trading off **range, speed, stealth and depth** against each other. Nautilus makes those trade-offs visible. It has two modes:
 
-> **Engineering disclaimer:** Nautilus is an educational decision-support prototype. Its formulas, assumptions, datasets, and model outputs have not been independently validated for real-world naval engineering, safety-critical design, or operational use. Treat outputs as illustrative until every relevant model is verified by qualified domain experts.
+| 🛠️ **Design Mode** | 🧭 **Advisor Mode** |
+|---|---|
+| Set diameter, length, speed, hull material (steel / titanium / composite), propulsion and coating, and see a live **3D model**, sonar view and performance metrics update. | Describe the mission (type, range, stealth, depth) and get a **recommended design**, alternative options, trade-off explanations and a risk analysis. |
 
-## Features
+## ✨ Features
 
-- Interactive design and advisor modes.
-- Underwater-vehicle parameter exploration.
-- Mission simulation endpoints.
-- Design optimisation and alternative comparison.
-- Monte Carlo-style risk analysis.
-- Hydrodynamic, acoustic, sonar, structural, propulsion, energy, and signature-related calculation modules.
-- AI/ML-assisted recommendations and explanatory reasoning.
-- Interactive visual components for metrics, sonar, and 3D scene presentation.
+- 🧊 **3D vehicle scene** built with React Three Fiber
+- 📡 **Sonar panel** and **metrics dashboard** with Plotly charts
+- ⚛️ **Physics engine** covering drag, hydrodynamics, cavitation, structure, energy and acoustic/magnetic/thermal signatures
+- 🧬 **Multi-objective optimisation** with **NSGA-II** (pymoo, population 150) to find Pareto-optimal designs
+- 🎲 **Monte Carlo risk analysis** (500 randomised runs per design)
+- 🤖 **ML advisor**: Random Forest and Gradient Boosting surrogate models that predict good designs straight from mission requirements
+- 💬 **Explainable recommendations**: a reasoning layer explains *why* a design was suggested
+- ✨ Glassmorphism UI with Framer Motion animations
 
-## Technology stack
+## 🚀 Quick start
 
-**Frontend:** React, Vite, React Router, Tailwind CSS, Three.js / React Three Fiber, Plotly, Framer Motion, Axios, Lucide React.
-
-**Backend:** Python, Flask, Flask-CORS, NumPy, pandas, SciPy, scikit-learn.
-
-**Model/data assets:** the backend archive includes serialized model files and a CSV dataset. Include only assets that are required by the application and that you have permission to redistribute; document their origin and licence.
-
-## Demo
-
-- **Live demo:**
-
-https://nautilus-v.netlify.app
-
-## Architecture
-
-```text
-React + Vite frontend
-        |
-        | HTTP requests (Axios / fetch)
-        v
-Flask backend API
-  ├── design calculations
-  ├── mission simulation
-  ├── optimisation
-  ├── risk analysis
-  └── advisor / ML reasoning
-```
-
-The frontend and backend are separate processes. Configure the API base URL and CORS policy appropriately when deploying them to different origins.
-
-## Repository structure
-
-```text
-nautilus/
-├── backend/
-│   ├── app.py
-│   ├── requirements.txt
-│   ├── advisor*.py
-│   ├── mission_simulator.py
-│   ├── optimizer.py
-│   ├── physics.py
-│   ├── sonar.py
-│   ├── structure.py
-│   ├── ...
-│   ├── models/                 # only required, redistributable model assets
-│   └── data/                   # documented, licensed sample data
-├── frontend/
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── index.html
-│   └── src/
-├── docs/
-│   ├── assumptions-and-models.md
-│   └── screenshots/
-├── README.md
-└── .gitignore
-```
-
-## Getting started
-
-### Prerequisites
-
-- Python 3.10+.
-- Node.js and npm (use a current LTS release compatible with the Vite version in `frontend/package.json`).
-- Git.
-
-### 1. Clone the repository
+**Prerequisites:** Python 3.10+ (3.11 recommended), Node.js 20+ and Git.
 
 ```bash
 git clone https://github.com/vijayadi090405/nautilus.git
 cd nautilus
 ```
 
-### 2. Start the backend
+**Terminal 1: backend**
 
 ```bash
 cd backend
 python -m venv .venv
-```
-
-Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install and run:
-
-```bash
+# Windows:      .venv\Scripts\activate
+# macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
-python app.py
+python app.py                  # → http://127.0.0.1:5000
 ```
 
-The supplied backend starts Flask in debug mode from `app.py`; change this to a production WSGI server and disable debug mode before any public deployment. The default local API is expected at `http://127.0.0.1:5000` unless the source is configured otherwise.
+> [!IMPORTANT]
+> Run `python app.py` **from inside `backend/`**, because the ML models (`rf_model.pkl`, `gb_model.pkl`) are loaded by relative path.
 
-### 3. Start the frontend
-
-Open a second terminal:
+**Terminal 2: frontend**
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev                    # → http://localhost:5173
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`). Keep the backend running in the first terminal.
+The frontend calls `http://127.0.0.1:5000` by default. To point it elsewhere, create `frontend/.env.local`:
 
-### 4. Build the frontend
-
-```bash
-npm run build
+```env
+VITE_API_URL=https://your-backend.example.com
 ```
 
-## Simulation and advisor modules
+## 🏗️ Architecture
 
-The backend is organised into focused modules for physical/mission calculations, optimisation, acoustic and sonar analysis, structural checks, energy estimates, signature estimates, and advisor reasoning. The Flask API exposes routes for simulation, advisor recommendations, mission runs, optimisation, and risk analysis.
+```mermaid
+flowchart LR
+    subgraph Frontend [React + Vite]
+      L[Landing] --> D[Design Mode]
+      L --> A[Advisor Mode]
+      D --> T[3D Scene · Sonar · Metrics]
+    end
+    Frontend -- Axios --> API[Flask API]
+    API --> P[Physics modules]
+    API --> O[NSGA-II optimiser]
+    API --> M[Monte Carlo risk]
+    API --> ML[RF + GB surrogate models]
+```
 
-Document the assumptions and units for each model in `docs/assumptions-and-models.md`. If a model is trained or loaded from a serialized file, record the dataset source, training procedure, evaluation metrics, and model-file provenance.
+## 🔬 Simulation modules
 
-## Validation status
+| Module | What it models |
+|---|---|
+| `physics.py` · `hull.py` | Drag force and hydrodynamic report |
+| `cavitation.py` | Cavitation onset vs. speed and depth |
+| `structure.py` · `materials.py` | Hull stress and material properties |
+| `energy.py` · `environment.py` | Energy budget, range and operating environment |
+| `acoustics.py` · `sonar.py` · `signatures.py` | Acoustic, magnetic and thermal signatures; sonar detection |
+| `mission_simulator.py` · `mission_profiles.py` | End-to-end mission runs |
+| `optimizer.py` · `nsga_optimizer.py` | Single- and multi-objective design optimisation |
+| `monte_carlo.py` | Risk and uncertainty analysis |
+| `advisor*.py` · `explainer.py` · `tradeoff.py` | Recommendations, reasoning and trade-off explanations |
+| `train_model.py` | Retrains the surrogate models |
 
-Do not describe model outputs as accurate merely because the UI renders them. Before presenting this as an engineering tool, validate equations, units, boundary conditions, and representative cases against trusted references or independently computed benchmarks. Record the known limitations openly.
+**About the ML models:** `train_model.py` combines 5 reference designs (`naval_dataset.csv`) with **300 optimiser-generated designs** to train surrogate models. The advisor can then suggest a design instantly instead of running the full optimiser every time.
 
-## Roadmap
+## 🛰️ API
 
-- [ ] Add API tests for valid, invalid, and boundary inputs.
-- [ ] Add frontend/backend environment configuration for deployment.
-- [ ] Document formulas, assumptions, units, and sources.
-- [ ] Add model evaluation metrics and dataset provenance.
-- [ ] Validate calculations with domain-reviewed benchmark cases.
-- [ ] Add demo screenshots and a narrated walkthrough.
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/health` | Health check |
+| `POST` | `/simulate` | Full physics report for a design |
+| `POST` | `/advisor` | Recommended design for mission requirements |
+| `POST` | `/mission` | Run a mission simulation |
+| `POST` | `/optimize` | NSGA-II design optimisation |
+| `POST` | `/risk-analysis` | Monte Carlo risk analysis |
+
+## 📁 Project structure
+
+```text
+nautilus/
+├── backend/
+│   ├── app.py               # Flask API
+│   ├── *.py                 # physics, optimisation, advisor modules
+│   ├── rf_model.pkl · gb_model.pkl
+│   ├── naval_dataset.csv
+│   └── requirements.txt
+└── frontend/
+    ├── src/
+    │   ├── pages/           # Landing, DesignMode, AdvisorMode
+    │   ├── components/      # 3D scene, SonarPanel, MetricsPanel
+    │   └── api.js           # API base URL
+    └── package.json
+```
+
+## ☁️ Deploy your own
+
+| | Backend → **Render** | Frontend → **Netlify** |
+|---|---|---|
+| Root / base dir | `backend` | `frontend` |
+| Build | `pip install -r requirements.txt` | `npm ci && npm run build` |
+| Start / publish | `gunicorn app:app --workers 1 --threads 4 --timeout 180` | `dist` |
+| Env vars | – | `VITE_API_URL=https://<your-render-app>.onrender.com` |
+
+## ⚠️ Disclaimer
+
+Nautilus is an **educational** project. The physics models are simplified and haven't been validated against real engineering data, so treat the outputs as illustrative.
+
+## 🗺️ Roadmap
+
+- [ ] Document the equations, units and assumptions behind each module
+- [ ] API tests for edge-case inputs
+- [ ] Larger reference dataset and reported model accuracy
