@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import { API_BASE_URL } from "../api";
 import TorpedoScene from "../components/TorpedoScene";
 import MetricsPanel from "../components/MetricsPanel";
 import SonarPanel from "../components/SonarPanel";
@@ -41,7 +41,7 @@ const [material, setMaterial] =
 
       const response =
         await axios.post(
-          "http://127.0.0.1:5000/simulate",
+          `${API_BASE_URL}/simulate`,
           {
             diameter,
             length,

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import { API_BASE_URL } from "../api";
 import TorpedoScene from "../components/TorpedoScene";
 import SonarPanel from "../components/SonarPanel";
 
@@ -126,7 +126,7 @@ console.log({
 setLoading(true);
         const response =
           await axios.post(
-            "http://127.0.0.1:5000/advisor",
+            `${API_BASE_URL}/advisor`,
             {
               missionType,
               range,
