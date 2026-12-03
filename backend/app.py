@@ -33,6 +33,10 @@ from environment import (
 app = Flask(__name__)
 CORS(app)
 
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok"}), 200
+    
 @app.route("/")
 def home():
     return {"status": "Nautilus API Running"}
